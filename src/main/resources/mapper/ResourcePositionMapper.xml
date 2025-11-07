@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.qunar.marketing.resource.platform.position.mapper.ResourcePositionMapper" >
+
+    <select id="selectByActiveCode" parameterType="com.qunar.marketing.resource.platform.position.model.dto.ResourcePageDto" resultType="com.qunar.marketing.resource.platform.position.domain.ResourcePositionDomain" >
+        select distinct a.*
+        from tb_resource_position a left join tb_promote_activity_history b on a.code = b.resource_code
+        where a.status != -1
+        <if test="dto.code != null and dto.code != '' ">
+            AND a.code like CONCAT('%',#{dto.code},'%')
+        </if>
+        <if test="dto.name != null and dto.name != '' ">
+            AND a.name like CONCAT('%',#{dto.name},'%')
+        </if>
+        <if test="dto.biz != null and dto.biz != '' ">
+            AND a.biz = #{dto.biz}
+        </if>
+
+        <if test="dto.activityCode != null and dto.activityCode != '' ">
+            AND b.code like CONCAT('%',#{dto.activityCode},'%')
+        </if>
+
+        <if test="dto.responsiblePerson != null and dto.responsiblePerson != '' ">
+            AND a.responsible_person like CONCAT('%',#{dto.responsiblePerson},'%')
+        </if>
+        <if test="dto.lastModifier != null and dto.lastModifier != '' ">
+            AND a.last_modifier like CONCAT('%',#{dto.lastModifier},'%')
+        </if>
+        <if test="dto.selfFlag">
+            AND a.responsible_person like CONCAT('%',#{dto.userName},'%')
+        </if>
+        order by id desc
+    </select>
+
+</mapper>
